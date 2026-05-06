@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllerGen Builder V3</title>
+  <link rel="stylesheet" href="builder.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <header class="builder-hero">
+    <div>
+      <p class="eyebrow">AllerGen Builder V3</p>
+      <h1>Edit, import, and generate allergen websites.</h1>
+      <p>Import from AllerGen Intake as a starting point, make changes manually, preview the guest site, then export GitHub-ready files.</p>
+    </div>
+    <div class="hero-actions">
+      <label class="file-button">
+        Import Intake File
+        <input id="importInput" type="file" accept=".json,application/json" />
+      </label>
+      <button id="loadSampleBtn" class="secondary">Load Sample</button>
+      <button id="exportBtn" class="primary">Export Website ZIP</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Restaurant Info</h2>
+      <label>Restaurant Name <input id="restaurantName" placeholder="Example: Restaurant Name" /></label>
+      <label>Menu Version / Date <input id="menuVersion" placeholder="Optional" /></label>
+      <label>Contact Name <input id="contactName" placeholder="Optional" /></label>
+      <label>Contact Email <input id="contactEmail" placeholder="Optional" /></label>
+      <label>Disclaimer <textarea id="disclaimer" rows="4">Always tell your server about allergies before ordering. Ingredient lists can change, and cross-contact may be possible.</textarea></label>
+    </section>
+
+    <section class="panel">
+      <h2>Allergens</h2>
+      <p class="hint">Separate allergens with commas. Refresh columns after changing this list.</p>
+      <textarea id="allergensInput" rows="5">Milk, Egg, Fish, Shellfish, Tree Nuts, Peanuts, Wheat/Gluten, Soy/Soybean, Sesame</textarea>
+      <button id="refreshAllergensBtn" class="secondary full">Refresh Allergen Columns</button>
+    </section>
+
+    <section class="panel wide">
+      <div class="row">
+        <div>
+          <h2>Editable Menu Data</h2>
+          <p class="hint">Importing an Intake file fills this section automatically. You can still add, delete, or adjust anything before exporting.</p>
+        </div>
+        <button id="addSectionBtn" class="primary">Add Section</button>
+      </div>
+      <div id="sectionsContainer"></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="row">
+        <div>
+          <h2>Live Preview</h2>
+          <p class="hint">Preview updates from whatever is currently in the editable builder.</p>
+        </div>
+        <button id="previewBtn" class="secondary">Refresh Preview</button>
+      </div>
+      <iframe id="previewFrame" title="Preview"></iframe>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="builder.js"></script>
+</body>
+</html>
